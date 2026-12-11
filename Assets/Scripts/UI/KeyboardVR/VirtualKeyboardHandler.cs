@@ -3,12 +3,17 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using Microsoft.MixedReality.Toolkit.Experimental.UI;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
 
 public class VirtualKeyboardHandler : MonoBehaviour
 {
     public NonNativeKeyboard keyboard;
     public TMP_InputField separateInputField;
+    public TMP_InputField email;
+    public TMP_InputField name;
+    public Focusable current;
 
     bool isTextSubmitt;
 
@@ -23,11 +28,14 @@ public class VirtualKeyboardHandler : MonoBehaviour
         keyboard.OnTextUpdated -= HandleTextUpdated;
     }
 
-    public void TargetInput(string inputname)
+    public void TargetEmail()
     {
-        separateInputField = GameObject.Find(inputname).GetComponent<TMP_InputField>();
+        separateInputField = email;
     }
-
+    public void TargetName()
+    {
+        separateInputField = name;
+    }
     void HandleTextSubmitted(object sender, EventArgs args)
     {
         isTextSubmitt = true;
