@@ -28,6 +28,11 @@ public class Score : MonoBehaviour
         score += added;
         uiManager.GetComponent<UIGameplay>().UpdateScore(score);
     }
+    public void MinusScore(int removed)
+    {
+        score -= removed;
+        uiManager.GetComponent<UIGameplay>().UpdateScore(score);
+    }
 
     private void TestingScore()
     {

@@ -1,5 +1,6 @@
 using System;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class UIGameplay : MonoBehaviour
@@ -24,19 +25,19 @@ public class UIGameplay : MonoBehaviour
     {
         string minutes = "0";
         string seconds = "0";
-        if (time >= 60)
+        int seconds_num = 0;
+        int minutes_num = 0;
+        while (time >= 60)
         {
-            minutes = $"{time / 60}";
-            seconds = $"{(time % 60) * 60}";
+            minutes_num++;
+            time -= 60;
         }
-        else
+        seconds_num = time;
+        minutes = minutes_num.ToString();
+        seconds = seconds_num.ToString();
+        if (seconds_num < 10)
         {
-            seconds = $"{time}";
-        }
-
-        if (seconds.Length == 1)
-        {
-            seconds = "0" + seconds;
+            seconds = "0" + seconds_num;
         }
         return $"{minutes}:{seconds}";
     }
